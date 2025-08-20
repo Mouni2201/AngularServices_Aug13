@@ -1,21 +1,31 @@
 import { Component } from '@angular/core';
-import { Carservice } from '../car.service';
+import { CarService } from '../car.service';
 
 @Component({
   selector: 'app-comp-a',
   templateUrl: './comp-a.component.html',
   styleUrls: ['./comp-a.component.css'],
-  providers:[Carservice],
+  
 })
 export class CompAComponent {
 
 
-  constructor(private carService:Carservice){
+ constructor(private carservice:CarService){
+ }
+    
+    mecsList : any;
+    carsList:any;
+    getMecsList(){
+       this.mecsList = this.carservice.getMecsList();
+    }
+
+    evtSendMoney(){
+      let yourPaymentAmount = "1000Rs";
+      this.carservice.getPaymentDetails(yourPaymentAmount);
+    }
+    getInfoOfBanglore(){
+      this.carsList = this.carservice.getAllInfo("Banglore");
+    }
 
   }
-  mecsList : any;
-    carsListInfo :any;
-    getMecsList(){
-       this.mecsList = this.carService.getMecsList();
-  }
-}
+  

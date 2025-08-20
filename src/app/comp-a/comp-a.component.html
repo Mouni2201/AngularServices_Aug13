@@ -1,7 +1,13 @@
 <p>comp-a works!</p>
 
-<button (click) = "getMecsList()">GetMecList</button>
+<button (click)="getMecsList()">GetMecList</button>
 
-<div *ngFor = "let item of mecsList">
-    {{item}}
+<button (click)="evtSendMoney()">SendMoney</button>
+
+<button (click)="getInfoOfBanglore()">GetBangloreInformation</button>
+
+<div *ngFor="let item of mecsList">
+     {{item}}
 </div>
+
+<p>{{carsList}}</p>

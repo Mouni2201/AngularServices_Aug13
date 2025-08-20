@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Carservice } from '../car.service';
+import { CarService } from '../car.service';
 
 @Component({
   selector: 'app-comp-b',
@@ -8,8 +8,22 @@ import { Carservice } from '../car.service';
 })
 export class CompBComponent {
 Timings:any;
-constructor(private CarService:Carservice){
+PaymentB : any;    //local variable
+getCarsList:any;
+constructor(private carservice:CarService){
+  
+      this.Timings =  this.carservice.getAvailableSlots();
 
-  this.Timings = this.CarService.getAvailableSlots();
-}
+      this.carservice.moneyEventEmitter.subscribe((result)=>{
+             console.log("Comp B " + result)
+            
+             this.PaymentB = result;
+             
+      })
+      
+
+   }
+   evtGetHydList(){
+        this.getCarsList = this.carservice.getAllInfo("Hyderabad");
+      }
 }
